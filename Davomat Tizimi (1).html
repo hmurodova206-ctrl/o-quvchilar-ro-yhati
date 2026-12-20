@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davomat Tizimi - Maxmudov Shuhrat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f7ff;
+            color: #1e293b;
+        }
+        /* Maxsus scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animatsiyalar */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        /* Sticky ustun soyasi */
+        .sticky-col-shadow {
+            box-shadow: 4px 0 8px -2px rgba(15, 23, 42, 0.06);
+        }
+        /* Katakcha bosilganda effekt */
+        .cell-btn:active {
+            transform: scale(0.92);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header qismi -->
+    <header class="bg-white border-b border-blue-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white shadow-md shadow-blue-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-none">Davomat Tizimi</h1>
+                        <p class="text-xs sm:text-sm text-blue-600 font-medium mt-1">Oylik jurnal va kunlik boshqaruv</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ustoz nomi bloki -->
+            <div class="flex items-center gap-3 bg-blue-50 border border-blue-100 px-4 py-2 rounded-2xl w-full sm:w-auto justify-center sm:justify-end">
+                <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                    MS
+                </div>
+                <div class="text-left">
+                    <p class="text-[11px] uppercase tracking-wider text-blue-500 font-semibold leading-none">Ustoz</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 mt-0.5">Maxmudov Shuhrat</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy kontent -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+        <!-- 1. Fanlar tanlovi va Ko'rinish rejimi -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Fanlar -->
+            <div class="inline-flex bg-white p-1.5 rounded-2xl shadow-sm border border-blue-100 w-full sm:w-auto">
+                <button id="tab-ingliz" onclick="selectSubject('Ingliz tili')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                    Ingliz tili
+                </button>
+                <button id="tab-matematika" onclick="selectSubject('Matematika')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    Matematika
+                </button>
+            </div>
+
+            <!-- Ko'rinish rejimi (Oylik jurnal / Kunlik ro'yxat) -->
+            <div class="inline-flex bg-white p-1.5 rounded-2xl shadow-sm border border-blue-100 w-full sm:w-auto">
+                <button id="view-monthly-btn" onclick="selectViewMode('monthly')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Oylik Jurnal (Sana bo'yicha)
+                </button>
+                <button id="view-daily-btn" onclick="selectViewMode('daily')" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    Kunlik Ro'yxat
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Guruhlar tanlovi (4 ta guruh) -->
+        <section id="groups-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- JS orqali dinamik yaratiladi -->
+        </section>
+
+        <!-- 3. Statistika Paneli -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">O'quvchilar</p>
+                    <p id="stat-total" class="text-2xl font-extrabold text-slate-800">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-green-100 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p id="stat-label-present" class="text-xs font-semibold text-green-600 uppercase tracking-wider">Jami Keldi (K)</p>
+                    <p id="stat-present" class="text-2xl font-extrabold text-green-700">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-red-100 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p id="stat-label-absent" class="text-xs font-semibold text-red-600 uppercase tracking-wider">Jami Kelmadi (Y)</p>
+                    <p id="stat-absent" class="text-2xl font-extrabold text-red-700">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p id="stat-label-excused" class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Jami Sababli (S)</p>
+                    <p id="stat-excused" class="text-2xl font-extrabold text-amber-700">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Asosiy Jadval Kartasi -->
+        <section class="bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden">
+            <!-- Boshqaruv paneli -->
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+                    <!-- Qidiruv -->
+                    <div class="relative flex-1 max-w-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="search-input" placeholder="O'quvchi ismi bo'yicha qidirish..." class="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Oylik rejim uchun Oy va Yil tanlash -->
+                    <div id="month-picker-wrap" class="flex items-center gap-2 bg-blue-50/70 border border-blue-200 px-3 py-1.5 rounded-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <select id="month-select" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer pr-1"></select>
+                        <select id="year-select" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer border-l border-blue-200 pl-2"></select>
+                    </div>
+
+                    <!-- Kunlik rejim uchun Sana tanlash -->
+                    <div id="date-picker-wrap" class="hidden items-center gap-2 bg-blue-50/70 border border-blue-200 px-3 py-1.5 rounded-2xl">
+                        <label for="attendance-date" class="text-xs font-bold text-blue-600 uppercase">Sana:</label>
+                        <input type="date" id="attendance-date" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- O'ng tugmalar -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div id="current-group-badge" class="inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+                        Ingliz tili • 1-guruh
+                    </div>
+
+                    <button onclick="exportMonthlyCSV()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-sm font-bold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Excel (CSV)
+                    </button>
+
+                    <button onclick="openAddStudentModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-200 text-sm font-bold transition-all active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        O'quvchi qo'shish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Belgilar izohi (Faqat oylik rejimda) -->
+            <div id="legend-bar" class="px-5 py-2.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-3 font-semibold text-slate-600">
+                    <span>Belgilash uchun katakchani bosing:</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-md bg-green-600 text-white inline-flex items-center justify-center font-extrabold text-[11px]">K</span> Keldi
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-md bg-red-600 text-white inline-flex items-center justify-center font-extrabold text-[11px]">Y</span> Kelmadi
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-md bg-amber-500 text-white inline-flex items-center justify-center font-extrabold text-[11px]">S</span> Sababli
+                    </span>
+                </div>
+                <span class="text-slate-400 italic">Chapdan o'ngga surib barcha kunlarni ko'ring →</span>
+            </div>
+
+            <!-- Oylik Jurnal Jadvali -->
+            <div id="monthly-table-container" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead id="monthly-thead"></thead>
+                    <tbody id="monthly-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <!-- Kunlik Ro'yxat Jadvali -->
+            <div id="daily-table-container" class="hidden overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[850px]">
+                    <thead>
+                        <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="py-3.5 px-5 w-12 text-center">#</th>
+                            <th class="py-3.5 px-4">O'quvchi (Ism-familiya & Tel)</th>
+                            <th class="py-3.5 px-4 text-center">Davomat holati</th>
+                            <th class="py-3.5 px-4 w-56">Izoh (ixtiyoriy)</th>
+                            <th class="py-3.5 px-4 text-center w-36">To'lov holati</th>
+                            <th class="py-3.5 px-5 text-center w-28">Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="daily-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <!-- Ro'yxat bo'sh bo'lganda -->
+            <div id="empty-state" class="hidden py-16 px-4 text-center">
+                <div class="w-16 h-16 mx-auto rounded-full bg-blue-50 text-blue-400 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-base font-bold text-slate-700">Bu guruhda o'quvchi topilmadi</h3>
+                <p class="text-sm text-slate-500 mt-1">Yangi o'quvchi qo'shish uchun yuqoridagi "O'quvchi qo'shish" tugmasini bosing.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-5 text-center text-xs text-slate-500">
+        <p>© 2026 Davomat Tizimi • Ustoz: <span class="font-bold text-slate-700">Maxmudov Shuhrat</span> • Barcha ma'lumotlar avtomatik saqlanadi.</p>
+    </footer>
+
+    <!-- O'quvchi qo'shish Modali -->
+    <div id="add-student-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-md overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-800">Yangi o'quvchi qo'shish</h2>
+                    <p id="modal-group-info" class="text-xs font-semibold text-blue-600 mt-0.5">Ingliz tili • 1-guruh</p>
+                </div>
+                <button onclick="closeAddStudentModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="add-student-form" class="p-6 space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">Ism-familiya <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" required placeholder="Masalan: Aliyev Vali" class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label for="student-phone" class="block text-sm font-bold text-slate-700 mb-1.5">Telefon raqami <span class="text-slate-400 font-normal">(ixtiyoriy)</span></label>
+                    <input type="tel" id="student-phone" placeholder="Masalan: +998 90 123 45 67" class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAddStudentModal()" class="px-5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors">
+                        Bekor qilish
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-2xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-200 transition-all">
+                        Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- O'chirishni tasdiqlash Modali -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-sm overflow-hidden animate-fade-in p-6 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-red-50 text-red-500 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800">O'quvchini o'chirish</h3>
+            <p class="text-sm text-slate-600 mt-2">
+                Haqiqatan ham <span id="delete-student-name" class="font-bold text-slate-900"></span>ni ro'yxatdan o'chirmoqchimisiz?
+            </p>
+            <div class="flex items-center justify-center gap-3 mt-6">
+                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    Yo'q, qolsin
+                </button>
+                <button id="confirm-delete-btn" class="flex-1 px-4 py-2.5 rounded-2xl text-sm font-bold text-white bg-red-600 hover:bg-red-700 shadow-md shadow-red-200 transition-colors">
+                    Ha, o'chirish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xabar chiqaruvchi (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl shadow-lg text-sm font-bold text-white transition-all">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript Mantig'i -->
+    <script>
+        const STORAGE_KEY_STUDENTS = 'davomat_tizimi_students_v1';
+        const STORAGE_KEY_ATTENDANCE = 'davomat_tizimi_records_v1';
+
+        const GROUPS = ['1-guruh', '2-guruh', '3-guruh', '4-guruh'];
+        const MONTH_NAMES = [
+            'Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun',
+            'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'
+        ];
+
+        const now = new Date();
+        let currentSubject = 'Ingliz tili';
+        let currentGroup = '1-guruh';
+        let currentViewMode = 'monthly'; // 'monthly' | 'daily'
+        let selectedYear = now.getFullYear();
+        let selectedMonth = now.getMonth(); // 0-11
+        let currentDate = getTodayDateString();
+        let searchQuery = '';
+        let studentIdToDelete = null;
+
+        // Boshlang'ich namuna o'quvchilar
+        const DEFAULT_STUDENTS = [
+            { id: 'eng1-1', name: 'Karimov Azizbek', phone: '+998 90 123 45 67', subject: 'Ingliz tili', group: '1-guruh', paid: true },
+            { id: 'eng1-2', name: 'Raximova Madina', phone: '+998 91 234 56 78', subject: 'Ingliz tili', group: '1-guruh', paid: false },
+            { id: 'eng1-3', name: 'Toshmatov Sardor', phone: '+998 93 345 67 89', subject: 'Ingliz tili', group: '1-guruh', paid: true },
+            { id: 'eng2-1', name: 'Usmonova Nilufar', phone: '+998 94 456 78 90', subject: 'Ingliz tili', group: '2-guruh', paid: true },
+            { id: 'eng2-2', name: 'Xolmatov Javohir', phone: '+998 97 567 89 01', subject: 'Ingliz tili', group: '2-guruh', paid: true },
+            { id: 'mat1-1', name: 'Ismoilov Bobur', phone: '+998 90 987 65 43', subject: 'Matematika', group: '1-guruh', paid: true },
+            { id: 'mat1-2', name: 'Qodirova Sevara', phone: '+998 91 876 54 32', subject: 'Matematika', group: '1-guruh', paid: false },
+            { id: 'mat1-3', name: 'Nazarov Diyorbek', phone: '+998 99 765 43 21', subject: 'Matematika', group: '1-guruh', paid: true },
+            { id: 'mat2-1', name: 'Murodova Zilola', phone: '+998 93 111 22 33', subject: 'Matematika', group: '2-guruh', paid: true }
+        ];
+
+        let students = [];
+        let attendanceRecords = {};
+
+        function getTodayDateString() {
+            const d = new Date();
+            return formatDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+
+        function formatDateKey(year, monthIndex, day) {
+            const m = String(monthIndex + 1).padStart(2, '0');
+            const d = String(day).padStart(2, '0');
+            return `${year}-${m}-${d}`;
+        }
+
+        function getDaysInMonth(year, monthIndex) {
+            return new Date(year, monthIndex + 1, 0).getDate();
+        }
+
+        function loadData() {
+            try {
+                const savedStudents = localStorage.getItem(STORAGE_KEY_STUDENTS);
+                students = savedStudents ? JSON.parse(savedStudents) : [...DEFAULT_STUDENTS];
+                if (!savedStudents) saveStudents();
+
+                const savedAttendance = localStorage.getItem(STORAGE_KEY_ATTENDANCE);
+                if (savedAttendance) {
+                    attendanceRecords = JSON.parse(savedAttendance);
+                } else {
+                    // Namuna sifatida 11-keldi, 13-kelmadi ko'rinib turishi uchun
+                    const y = now.getFullYear();
+                    const m = now.getMonth();
+                    const k11 = formatDateKey(y, m, 11);
+                    const k13 = formatDateKey(y, m, 13);
+                    attendanceRecords = {
+                        [k11]: {
+                            'eng1-1': { status: 'keldi', note: '' },
+                            'eng1-2': { status: 'keldi', note: '' },
+                            'eng1-3': { status: 'sababli', note: '' }
+                        },
+                        [k13]: {
+                            'eng1-1': { status: 'kelmadi', note: '' },
+                            'eng1-2': { status: 'keldi', note: '' },
+                            'eng1-3': { status: 'keldi', note: '' }
+                        }
+                    };
+                    saveAttendance();
+                }
+            } catch (e) {
+                console.error("Ma'lumotlarni yuklashda xatolik:", e);
+                students = [...DEFAULT_STUDENTS];
+                attendanceRecords = {};
+            }
+        }
+
+        function saveStudents() {
+            localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+        }
+
+        function saveAttendance() {
+            localStorage.setItem(STORAGE_KEY_ATTENDANCE, JSON.stringify(attendanceRecords));
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.className = 'fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl shadow-lg text-sm font-bold text-white animate-fade-in';
+            toast.classList.add(type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-red-600' : 'bg-blue-600');
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function initMonthYearPickers() {
+            const monthSel = document.getElementById('month-select');
+            const yearSel = document.getElementById('year-select');
+
+            monthSel.innerHTML = '';
+            MONTH_NAMES.forEach((name, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = name;
+                if (idx === selectedMonth) opt.selected = true;
+                monthSel.appendChild(opt);
+            });
+
+            yearSel.innerHTML = '';
+            const baseYear = now.getFullYear();
+            for (let y = baseYear - 2; y <= baseYear + 2; y++) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                if (y === selectedYear) opt.selected = true;
+                yearSel.appendChild(opt);
+            }
+
+            monthSel.addEventListener('change', (e) => {
+                selectedMonth = Number(e.target.value);
+                renderCurrentView();
+            });
+            yearSel.addEventListener('change', (e) => {
+                selectedYear = Number(e.target.value);
+                renderCurrentView();
+            });
+        }
+
+        function selectSubject(subject) {
+            currentSubject = subject;
+            renderTabs();
+            renderGroups();
+            renderCurrentView();
+        }
+
+        function selectGroup(group) {
+            currentGroup = group;
+            renderGroups();
+            renderCurrentView();
+        }
+
+        function selectViewMode(mode) {
+            currentViewMode = mode;
+            renderViewModeUI();
+            renderCurrentView();
+        }
+
+        function renderViewModeUI() {
+            const mBtn = document.getElementById('view-monthly-btn');
+            const dBtn = document.getElementById('view-daily-btn');
+            const active = "bg-blue-600 text-white shadow-md shadow-blue-200";
+            const inactive = "text-slate-600 hover:bg-blue-50 hover:text-blue-700";
+
+            mBtn.className = `flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${currentViewMode === 'monthly' ? active : inactive}`;
+            dBtn.className = `flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${currentViewMode === 'daily' ? active : inactive}`;
+
+            const isMonthly = currentViewMode === 'monthly';
+            document.getElementById('month-picker-wrap').classList.toggle('hidden', !isMonthly);
+            document.getElementById('month-picker-wrap').classList.toggle('flex', isMonthly);
+            document.getElementById('date-picker-wrap').classList.toggle('hidden', isMonthly);
+            document.getElementById('date-picker-wrap').classList.toggle('flex', !isMonthly);
+            document.getElementById('legend-bar').classList.toggle('hidden', !isMonthly);
+
+            document.getElementById('monthly-table-container').classList.toggle('hidden', !isMonthly);
+            document.getElementById('daily-table-container').classList.toggle('hidden', isMonthly);
+
+            document.getElementById('stat-label-present').textContent = isMonthly ? 'Jami Keldi (K)' : 'Bugun Keldi';
+            document.getElementById('stat-label-absent').textContent = isMonthly ? 'Jami Kelmadi (Y)' : 'Bugun Kelmadi';
+            document.getElementById('stat-label-excused').textContent = isMonthly ? 'Jami Sababli (S)' : 'Bugun Sababli';
+        }
+
+        function renderTabs() {
+            const engBtn = document.getElementById('tab-ingliz');
+            const matBtn = document.getElementById('tab-matematika');
+            const active = "bg-blue-600 text-white shadow-md shadow-blue-200";
+            const inactive = "text-slate-600 hover:bg-blue-50 hover:text-blue-700";
+
+            engBtn.className = `flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${currentSubject === 'Ingliz tili' ? active : inactive}`;
+            matBtn.className = `flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${currentSubject === 'Matematika' ? active : inactive}`;
+        }
+
+        function renderGroups() {
+            const container = document.getElementById('groups-container');
+            container.innerHTML = '';
+
+            GROUPS.forEach(group => {
+                const count = students.filter(s => s.subject === currentSubject && s.group === group).length;
+                const isActive = currentGroup === group;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectGroup(group);
+                btn.className = `p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between ${
+                    isActive
+                        ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200'
+                        : 'bg-white border-blue-100 text-slate-700 hover:border-blue-300 hover:bg-blue-50/50'
+                }`;
+
+                btn.innerHTML = `
+                    <div>
+                        <p class="text-sm sm:text-base font-extrabold">${group}</p>
+                        <p class="text-xs mt-0.5 ${isActive ? 'text-blue-100' : 'text-slate-500'}">${count} o'quvchi</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-xl flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-blue-50 text-blue-600'}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('current-group-badge').textContent = `${currentSubject} • ${currentGroup}`;
+        }
+
+        // Oylik jadvalda katakchani bosganda: bo'sh -> keldi -> kelmadi -> sababli -> bo'sh
+        function cycleAttendance(studentId, dateKey) {
+            if (!attendanceRecords[dateKey]) {
+                attendanceRecords[dateKey] = {};
+            }
+            const existing = attendanceRecords[dateKey][studentId] || { status: '', note: '' };
+            let nextStatus = '';
+            if (existing.status === '') nextStatus = 'keldi';
+            else if (existing.status === 'keldi') nextStatus = 'kelmadi';
+            else if (existing.status === 'kelmadi') nextStatus = 'sababli';
+            else nextStatus = '';
+
+            attendanceRecords[dateKey][studentId] = { ...existing, status: nextStatus };
+            saveAttendance();
+            renderMonthlyTable();
+        }
+
+        function setAttendanceStatus(studentId, status) {
+            if (!attendanceRecords[currentDate]) {
+                attendanceRecords[currentDate] = {};
+            }
+            if (!attendanceRecords[currentDate][studentId]) {
+                attendanceRecords[currentDate][studentId] = { status: '', note: '' };
+            }
+            attendanceRecords[currentDate][studentId].status =
+                attendanceRecords[currentDate][studentId].status === status ? '' : status;
+
+            saveAttendance();
+            renderDailyTable();
+        }
+
+        function setAttendanceNote(studentId, note) {
+            if (!attendanceRecords[currentDate]) {
+                attendanceRecords[currentDate] = {};
+            }
+            if (!attendanceRecords[currentDate][studentId]) {
+                attendanceRecords[currentDate][studentId] = { status: '', note: '' };
+            }
+            attendanceRecords[currentDate][studentId].note = note;
+            saveAttendance();
+        }
+
+        function togglePayment(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (student) {
+                student.paid = !student.paid;
+                saveStudents();
+                renderCurrentView();
+                showToast(student.paid ? `${student.name}: To'lagan` : `${student.name}: Qarzdor`, 'info');
+            }
+        }
+
+        function renderCurrentView() {
+            if (currentViewMode === 'monthly') {
+                renderMonthlyTable();
+            } else {
+                renderDailyTable();
+            }
+        }
+
+        function renderMonthlyTable() {
+            const thead = document.getElementById('monthly-thead');
+            const tbody = document.getElementById('monthly-tbody');
+            const emptyState = document.getElementById('empty-state');
+
+            const groupStudents = students.filter(s => s.subject === currentSubject && s.group === currentGroup);
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = groupStudents.filter(s =>
+                s.name.toLowerCase().includes(q) || (s.phone && s.phone.toLowerCase().includes(q))
+            );
+
+            const daysInMonth = getDaysInMonth(selectedYear, selectedMonth);
+            const todayKey = getTodayDateString();
+
+            // Statistika hisoblash (oylik)
+            let totalK = 0, totalY = 0, totalS = 0;
+            groupStudents.forEach(s => {
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dk = formatDateKey(selectedYear, selectedMonth, d);
+                    const rec = attendanceRecords[dk]?.[s.id];
+                    if (rec?.status === 'keldi') totalK++;
+                    else if (rec?.status === 'kelmadi') totalY++;
+                    else if (rec?.status === 'sababli') totalS++;
+                }
+            });
+            document.getElementById('stat-total').textContent = groupStudents.length;
+            document.getElementById('stat-present').textContent = totalK;
+            document.getElementById('stat-absent').textContent = totalY;
+            document.getElementById('stat-excused').textContent = totalS;
+
+            // Header chizish
+            let headHtml = `<tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                <th class="py-3 px-4 sticky left-0 z-20 bg-slate-50 min-w-[200px] sm:min-w-[230px] sticky-col-shadow">O'quvchi</th>`;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dk = formatDateKey(selectedYear, selectedMonth, d);
+                const isToday = dk === todayKey;
+                headHtml += `<th class="py-3 px-1 text-center min-w-[36px] ${isToday ? 'bg-blue-100 text-blue-700' : ''}">${d}</th>`;
+            }
+
+            headHtml += `
+                <th class="py-3 px-2.5 text-center bg-green-50 text-green-700 border-l border-slate-200 min-w-[44px]" title="Keldi">K</th>
+                <th class="py-3 px-2.5 text-center bg-red-50 text-red-700 min-w-[44px]" title="Kelmadi">Y</th>
+                <th class="py-3 px-2.5 text-center bg-amber-50 text-amber-700 min-w-[44px]" title="Sababli">S</th>
+                <th class="py-3 px-3 text-center bg-blue-50 text-blue-700 min-w-[60px]">%</th>
+                <th class="py-3 px-3 text-center min-w-[70px]">O'chir</th>
+            </tr>`;
+            thead.innerHTML = headHtml;
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((student, idx) => {
+                let sK = 0, sY = 0, sS = 0;
+                let rowHtml = `<tr class="hover:bg-blue-50/30 transition-colors">
+                    <td class="py-2.5 px-4 sticky left-0 z-10 bg-white sticky-col-shadow border-r border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-bold text-slate-400 w-5">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-slate-800 text-sm truncate">${escapeHtml(student.name)}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${student.paid ? '<span class="text-emerald-600 font-semibold">To\'lagan</span>' : '<span class="text-rose-600 font-semibold">Qarzdor</span>'}</div>
+                            </div>
+                        </div>
+                    </td>`;
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dk = formatDateKey(selectedYear, selectedMonth, d);
+                    const rec = attendanceRecords[dk]?.[student.id];
+                    const st = rec?.status || '';
+                    const isToday = dk === todayKey;
+
+                    let label = '';
+                    let cellClass = 'bg-slate-50 text-slate-300 hover:bg-blue-50 hover:text-blue-500 border-slate-200';
+                    if (st === 'keldi') {
+                        sK++;
+                        label = 'K';
+                        cellClass = 'bg-green-600 text-white border-green-600 hover:bg-green-700';
+                    } else if (st === 'kelmadi') {
+                        sY++;
+                        label = 'Y';
+                        cellClass = 'bg-red-600 text-white border-red-600 hover:bg-red-700';
+                    } else if (st === 'sababli') {
+                        sS++;
+                        label = 'S';
+                        cellClass = 'bg-amber-500 text-white border-amber-500 hover:bg-amber-600';
+                    }
+
+                    rowHtml += `<td class="p-1 text-center ${isToday ? 'bg-blue-50/60' : ''}">
+                        <button onclick="cycleAttendance('${student.id}', '${dk}')"
+                            title="${d}-${MONTH_NAMES[selectedMonth]} (${label || 'Belgilanmagan'})"
+                            class="cell-btn w-7 h-7 rounded-lg border text-xs font-extrabold transition-all inline-flex items-center justify-center ${cellClass}">
+                            ${label}
+                        </button>
+                    </td>`;
+                }
+
+                const totalMarked = sK + sY + sS;
+                const percent = totalMarked > 0 ? Math.round((sK / totalMarked) * 100) : 0;
+
+                rowHtml += `
+                    <td class="py-2.5 px-2 text-center font-extrabold text-xs text-green-700 bg-green-50/40 border-l border-slate-200">${sK}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-xs text-red-700 bg-red-50/40">${sY}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-xs text-amber-700 bg-amber-50/40">${sS}</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-xs text-blue-700 bg-blue-50/40">${percent}%</td>
+                    <td class="py-2.5 px-2 text-center">
+                        <button onclick="openDeleteModal('${student.id}', '${escapeJs(student.name)}')"
+                            title="O'chirish"
+                            class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>`;
+
+                tbody.insertAdjacentHTML('beforeend', rowHtml);
+            });
+        }
+
+        function renderDailyTable() {
+            const tbody = document.getElementById('daily-tbody');
+            const emptyState = document.getElementById('empty-state');
+
+            const groupStudents = students.filter(s => s.subject === currentSubject && s.group === currentGroup);
+            const dayRecords = attendanceRecords[currentDate] || {};
+
+            let present = 0, absent = 0, excused = 0;
+            groupStudents.forEach(s => {
+                const st = dayRecords[s.id]?.status;
+                if (st === 'keldi') present++;
+                else if (st === 'kelmadi') absent++;
+                else if (st === 'sababli') excused++;
+            });
+            document.getElementById('stat-total').textContent = groupStudents.length;
+            document.getElementById('stat-present').textContent = present;
+            document.getElementById('stat-absent').textContent = absent;
+            document.getElementById('stat-excused').textContent = excused;
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = groupStudents.filter(s =>
+                s.name.toLowerCase().includes(q) || (s.phone && s.phone.toLowerCase().includes(q))
+            );
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((student, index) => {
+                const record = dayRecords[student.id] || { status: '', note: '' };
+                const status = record.status;
+                const note = record.note || '';
+
+                const btnKeldi = status === 'keldi'
+                    ? 'bg-green-600 text-white border-green-600 shadow-sm'
+                    : 'bg-green-50 text-green-700 border-green-200 hover:bg-green-100';
+                const btnKelmadi = status === 'kelmadi'
+                    ? 'bg-red-600 text-white border-red-600 shadow-sm'
+                    : 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100';
+                const btnSababli = status === 'sababli'
+                    ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                    : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100';
+                const payBtn = student.paid
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100';
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-blue-50/40 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-5 text-center text-sm font-bold text-slate-400">${index + 1}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-800 text-sm">${escapeHtml(student.name)}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${student.phone ? escapeHtml(student.phone) : '<span class="italic text-slate-400">Telefon kiritilmagan</span>'}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="setAttendanceStatus('${student.id}', 'keldi')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${btnKeldi}">Keldi</button>
+                            <button onclick="setAttendanceStatus('${student.id}', 'kelmadi')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${btnKelmadi}">Kelmadi</button>
+                            <button onclick="setAttendanceStatus('${student.id}', 'sababli')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${btnSababli}">Sababli</button>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <input type="text" value="${escapeHtml(note)}" oninput="setAttendanceNote('${student.id}', this.value)" placeholder="Izoh yozish..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="togglePayment('${student.id}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all w-24 ${payBtn}">${student.paid ? "To'lagan" : "Qarzdor"}</button>
+                    </td>
+                    <td class="py-3.5 px-5 text-center">
+                        <button onclick="openDeleteModal('${student.id}', '${escapeJs(student.name)}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold transition-colors">
+                            O'chirish
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function escapeJs(text) {
+            if (!text) return '';
+            return String(text).replace(/'/g, "\\'").replace(/"/g, '\\"');
+        }
+
+        function openAddStudentModal() {
+            document.getElementById('modal-group-info').textContent = `${currentSubject} • ${currentGroup}`;
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-phone').value = '';
+            const modal = document.getElementById('add-student-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('student-name').focus(), 100);
+        }
+
+        function closeAddStudentModal() {
+            const modal = document.getElementById('add-student-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openDeleteModal(id, name) {
+            studentIdToDelete = id;
+            document.getElementById('delete-student-name').textContent = name;
+            const modal = document.getElementById('delete-confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            studentIdToDelete = null;
+            const modal = document.getElementById('delete-confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+            if (!studentIdToDelete) return;
+            const student = students.find(s => s.id === studentIdToDelete);
+            students = students.filter(s => s.id !== studentIdToDelete);
+            saveStudents();
+            closeDeleteModal();
+            renderGroups();
+            renderCurrentView();
+            if (student) showToast(`${student.name} o'chirildi`, 'error');
+        });
+
+        document.getElementById('add-student-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('student-name').value.trim();
+            const phone = document.getElementById('student-phone').value.trim();
+            if (!name) return;
+
+            students.push({
+                id: 'stu-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                name,
+                phone,
+                subject: currentSubject,
+                group: currentGroup,
+                paid: true
+            });
+            saveStudents();
+            closeAddStudentModal();
+            renderGroups();
+            renderCurrentView();
+            showToast(`${name} qo'shildi!`, 'success');
+        });
+
+        // To'liq oylik jurnalni CSV formatida yuklab olish
+        function exportMonthlyCSV() {
+            const groupStudents = students.filter(s => s.subject === currentSubject && s.group === currentGroup);
+            if (groupStudents.length === 0) {
+                showToast("Yuklab olish uchun o'quvchilar yo'q!", 'error');
+                return;
+            }
+
+            const daysInMonth = getDaysInMonth(selectedYear, selectedMonth);
+            let csv = "\uFEFF";
+            let header = ["T/r", "Ism-familiya", "Telefon", "To'lov"];
+            for (let d = 1; d <= daysInMonth; d++) header.push(String(d));
+            header.push("Jami K", "Jami Y", "Jami S", "Foiz");
+            csv += header.join(",") + "\n";
+
+            groupStudents.forEach((student, idx) => {
+                let sK = 0, sY = 0, sS = 0;
+                const row = [
+                    idx + 1,
+                    `"${student.name.replace(/"/g, '""')}"`,
+                    `"${(student.phone || '').replace(/"/g, '""')}"`,
+                    student.paid ? "To'lagan" : "Qarzdor"
+                ];
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dk = formatDateKey(selectedYear, selectedMonth, d);
+                    const st = attendanceRecords[dk]?.[student.id]?.status || '';
+                    if (st === 'keldi') { row.push('K'); sK++; }
+                    else if (st === 'kelmadi') { row.push('Y'); sY++; }
+                    else if (st === 'sababli') { row.push('S'); sS++; }
+                    else row.push('');
+                }
+
+                const total = sK + sY + sS;
+                const pct = total > 0 ? Math.round((sK / total) * 100) + '%' : '0%';
+                row.push(sK, sY, sS, pct);
+                csv += row.join(",") + "\n";
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Jurnal_${currentSubject.replace(/\s+/g, '_')}_${currentGroup}_${MONTH_NAMES[selectedMonth]}_${selectedYear}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Oylik jurnal CSV yuklab olindi!", 'success');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initMonthYearPickers();
+
+            const dateInput = document.getElementById('attendance-date');
+            dateInput.value = currentDate;
+            dateInput.addEventListener('change', (e) => {
+                currentDate = e.target.value || getTodayDateString();
+                renderDailyTable();
+            });
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderCurrentView();
+            });
+
+            document.getElementById('add-student-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'add-student-modal') closeAddStudentModal();
+            });
+            document.getElementById('delete-confirm-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'delete-confirm-modal') closeDeleteModal();
+            });
+
+            renderTabs();
+            renderGroups();
+            renderViewModeUI();
+            renderCurrentView();
+        });
+    </script>
+</body>
+</html>
